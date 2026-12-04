@@ -197,3 +197,9 @@ html.fx-leave #fx-curtain { transform: none; transition: transform .22s cubic-be
   .hero-moon::before, .sec-kanji.lit, .shot:hover img, .hero-word span:hover { animation: none !important; }
   #fx-curtain, #fx-trail { display: none; }
 }
+
+/* Intro başlamayı beklerken ekran boş kalmasın: katananın çıkacağı yerde nabız gibi atan ince kırmızı bir çizgi.
+   (Genel duraklatma kuralından daha özgül olduğu için bu animasyon beklerken de oynar.) */
+.intro::after { content: ''; position: absolute; left: 50%; top: 50%; z-index: 5; width: min(46vw, 260px); height: 1px; translate: -50% -50%; background: linear-gradient(90deg, transparent, #e2323e, transparent); box-shadow: 0 0 10px #e2323e; opacity: 0; pointer-events: none; }
+html.intro-wait .intro::after { animation: ki-wait 1.1s ease-in-out infinite; animation-play-state: running !important; }
+@keyframes ki-wait { 0%, 100% { opacity: .15; scale: .35 1; } 50% { opacity: .9; scale: 1 1; } }
