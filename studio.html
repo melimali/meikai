@@ -11,24 +11,25 @@
       if (document.referrer && new URL(document.referrer).origin === location.origin && !(nav && nav.type === 'reload')) document.documentElement.classList.add('skip-intro');
     } catch (e) {}
     document.documentElement.classList.add('js');
-    /* Intro, sayfa ekrana çizilip görünür olunca başlar (arka planda önceden yüklenirken boşa oynamasın).
-       Eskiden tüm yüklemeyi (fontlar, görseller, analitik) bekliyordu: mobil veride bu, birkaç saniyelik boş siyah ekran demekti */
+    /* Intro, sayfa tamamen yüklenip ekranda görünür olana kadar ilk karesinde bekler: iPhone'da Chrome sayfayı
+       yükleme bitene kadar beyaz ekranla örter, Chrome/Safari adres çubuğundan sayfayı arka planda önceden yükleyebilir */
     (function (de) {
       if (de.classList.contains('skip-intro') || !window.requestAnimationFrame) return;
       de.classList.add('intro-wait');
-      var ready = false, started = false;
-      function start() { de.classList.remove('intro-wait'); }
+      var loaded = false, started = false;
+      function start() { started = true; de.classList.remove('intro-wait'); }
       function go() {
-        if (started || !ready || document.visibilityState === 'hidden' || document.prerendering) return;
+        if (started || !loaded || document.visibilityState === 'hidden' || document.prerendering) return;
         started = true;
         requestAnimationFrame(function () { requestAnimationFrame(start); });
       }
-      function arm() { ready = true; go(); }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
+      addEventListener('load', function () { loaded = true; go(); });
+      /* Görsel çok olan sayfalarda (studio) load geç gelebilir: sayfa çözüldükten en geç 2 sn sonra başla */
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { loaded = true; go(); }, 2000); });
       addEventListener('pageshow', go);
       document.addEventListener('visibilitychange', go);
       document.addEventListener('prerenderingchange', go);
-      setTimeout(arm, 1500);
+      setTimeout(function () { loaded = true; go(); }, 4000);
     })(document.documentElement);
     /* Küçük görsel kopyası (images/s, images/t) yoksa asıl görsele düş */
     addEventListener('error', function (e) { var i = e.target, u; if (i.tagName === 'IMG' && /images\/[st]\//.test(u = i.currentSrc || i.src)) { i.removeAttribute('srcset'); i.src = u.replace(/images\/[st]\//, 'images/'); } }, true);
