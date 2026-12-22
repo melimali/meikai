@@ -167,6 +167,8 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
 .cert svg{display:block;width:100%;height:100%}
 #done.on .cert{animation:unfold .8s cubic-bezier(.2,.8,.3,1) both}
 @keyframes unfold{from{opacity:0;scale:.94;rotate:-1.5deg}}
+.love{margin:16px auto 0;max-width:30ch;font:italic 500 1.2rem/1.45 var(--serif);color:var(--cherry);text-wrap:balance}
+#done.on .love{animation:rise .6s ease .6s both}
 .save{margin-top:14px}
 .tip{font-size:.82rem;color:var(--muted);margin:10px auto 0;max-width:34ch}
 .rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
@@ -204,7 +206,7 @@ body.sad .gloom{opacity:.82}
   <section class="view on" id="hello" aria-labelledby="t-hello">
     <div class="seal" aria-hidden="true"><svg><use href="#h"/></svg></div>
     <p class="kicker">22.12</p>
-    <h1 id="t-hello" tabindex="-1">Merhaba Berrak 💗</h1>
+    <h1 id="t-hello" tabindex="-1">Berrak Nabeerrr Yaaaaa</h1>
     <p class="lead">Bu sayfa, internette sana ayırdığım küçücük bir yer.</p>
     <div class="row"><button class="main" data-next="q1">Merhaba</button></div>
   </section>
@@ -213,9 +215,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 1 / 5</p>
     <h2 id="t-q1" tabindex="-1">Nasılsın Berrak?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Oh be! İlk soruyu yırttık. Ödül de benim, alırsın artık 😌">İyiyim</button>
+      <button data-pick="İyiysen ben de iyiyim yaaa 😌">İyiyim</button>
       <button data-pick="İdare eder ne ya? Moralini yerim, bekle geliyorum.">İdare eder</button>
-      <button data-pick="Kim üzdü seni? Söyle, mahalleyi ayağa kaldırayım. Gelince telafi var, itiraz yok.">Kötüyüm</button>
+      <button data-pick="Kim üzdü seni? Valla yok ederim herkesi.">Kötüyüm</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="q2">Devam</button></div>
@@ -225,9 +227,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 2 / 5</p>
     <h2 id="t-q2" tabindex="-1">Peki otobüs yolculuğun nasıl geçiyor şu anda?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Helal olsun otobüse, 1 puanı kaptı. Şoför abi duysun.">Güzel</button>
-      <button data-pick="Merak etme, eğlence geldi. Evet canım, o eğlence benim.">Sıkıcı</button>
-      <button data-pick="Kaptana “gaza bas” desem bana kızar. Az kaldı, sabret güzelim.">Bitse de gitsek</button>
+      <button data-pick="Nasıl güzel ya? Kötü olur diye tahmin etmiştim. Gerçi 2 saate görüşeceğiz, ondan güzel 😏">Güzel</button>
+      <button data-pick="Sıkıldıysan doğru yerdesin, şov başlıyor. Koltuğuna sağlam otur.">Sıkıcı</button>
+      <button data-pick="Bitse de sarılsak yaa 🤍">Bitse de gitsek</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="daisy">Hadi gel bir oyun oynayalım 🌼</button></div>
@@ -264,7 +266,7 @@ body.sad .gloom{opacity:.82}
       <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     </div>
     <p class="reply" aria-live="polite"></p>
-    <p class="fine">Not alıyorum… (şaka şaka, cevapların telefonundan hiçbir yere çıkmıyor).</p>
+    <p class="fine">Not alıyorum… 📝</p>
     <div class="row"><button class="main" data-next="q4">Devam</button></div>
   </section>
 
@@ -286,9 +288,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 5 / 5</p>
     <h2 id="t-q5" tabindex="-1">Son bir mini soru: Sence neden 22.12?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Güzel geldi tabii, ama asıl sebep başka 😏">Takvimde gözüme güzel geldi</button>
-      <button data-pick="Yakaladın beni. Evet, biraz yükledim.">Sayılara gizli anlam yükledin</button>
-      <button data-pick="Bak bak, beni benden iyi tanıyorsun.">Çünkü ikimiz.</button>
+      <button data-pick="Yoo canım, öyle denk geldi işte… Şaka şaka, sebebi başka 😏">Takvimde gözüne güzel geldi diye 🙄</button>
+      <button data-pick="Yakaladın beni. Evet, biraz yükledim, n’apayım 😌">Sen yine sayılara anlam yükledin</button>
+      <button data-pick="Bak bak, beni benden iyi tanıyorsun.">Çünkü ikimiz 💗</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="why2">Açıklayayım</button></div>
@@ -311,10 +313,9 @@ body.sad .gloom{opacity:.82}
     <h2 id="t-ask" tabindex="-1">Resmî olarak sevgilim olur musun, Berrak?</h2>
     <div class="yesno">
       <button class="main" id="yes" type="button">Evet ♡</button>
-      <div class="zone"><button id="no" type="button" aria-describedby="noNote">Hayır</button></div>
+      <div class="zone"><button id="no" type="button">Hayır</button></div>
     </div>
-    <p class="note" id="noNote" aria-live="polite"></p>
-    <button class="soft" id="realNo" hidden data-next="decline">Ciddiyim, hayır</button>
+    <div class="row"><button class="soft" id="realNo" hidden data-next="decline">Ciddiyim, hayır</button></div>
   </section>
 
   <section class="view" id="decline" hidden aria-labelledby="t-decline">
@@ -341,6 +342,7 @@ body.sad .gloom{opacity:.82}
     </svg>
     <h2 id="t-decline" tabindex="-1">Tamam, Berrak.</h2>
     <p class="lead">Cevabına gerçekten saygı duyuyorum. Kedi biraz ağladı ama o da anlayışlı. Uğradığın için teşekkür ederim.</p>
+    <div class="row"><button class="main" id="undo" type="button">Vazgeçtim, geri dön 🙈</button></div>
   </section>
 
   <section class="view" id="contract" hidden aria-labelledby="t-contract">
@@ -355,7 +357,6 @@ body.sad .gloom{opacity:.82}
         </div>
       </div>
     </div>
-    <p class="privacy">İmzan sadece bu telefonda kalıyor, kimseye gitmiyor. Bana bile.</p>
     <div class="row">
       <button class="soft" id="clear" type="button">Temizle</button>
       <button class="soft" id="useName" type="button">Adımı kullan</button>
@@ -367,8 +368,9 @@ body.sad .gloom{opacity:.82}
   <section class="view" id="done" hidden aria-labelledby="t-done">
     <h2 id="t-done" class="sr" tabindex="-1">Sevgililik kontratı. Melih ve Berrak resmî olarak sevgili ilan edilmiştir. 22.12</h2>
     <div class="cert" id="cert"></div>
+    <p class="love">Seni çok seviyorum ❤<br>Sarılma işini bir ufak vakit sonra yapacağız.</p>
     <button class="main save" id="save" type="button">Telefonuma kaydet 💗</button>
-    <p class="tip" id="saveTip">Sadece senin telefonuna kaydolur, başka hiçbir yere gitmez.</p>
+    <p class="tip" id="saveTip" aria-live="polite"></p>
   </section>
 </main>
 <noscript><p style="position:relative;z-index:2;text-align:center;color:#fff">Bu küçük sürpriz için JavaScript açık olmalı.</p></noscript>
@@ -421,7 +423,7 @@ body.sad .gloom{opacity:.82}
 
   // 1–5 kaydırıcılar
   var meterText={
-    trip:function(n){return n<=2?"Bu otobüsle işimiz bitti. Kusura bakmasın, kara listede.":n>=4?"Kaptan abiye terfi geliyor o zaman.":"Eh işte. Kaptan şimdilik koltuğunu koruyor."},
+    trip:function(n){return ["1 mi? Bu otobüsü hurdaya yolluyoruz, kaptan da yürüyerek dönsün.","2 de az değil hani. Kaptan abi bir dahakine klimayı açsın.","Eh işte, 3. Ne iyi ne kötü, tam otobüs kıvamı.","4 ha? Kaptan abi bugün formunda demek.","5 mi?! Kaptan abiye plaket yaptırıyorum, adamın hakkı."][n-1]},
     ready:function(n){return ["Hazır değil misin? Olsun, ben ikimizin yerine hazırım.","Az kaldı, hazırlan bakalım. Kaçış yok.","Yarım yamalak heyecan, kabul. Gelince tamamlarız.","Hıı, hoşuma gitti bu 🙈","Yanarım ben buna. Ben de 5’im, hatta 6."][n-1]}
   };
   document.querySelectorAll("[data-meter]").forEach(function(m){
@@ -440,7 +442,6 @@ body.sad .gloom{opacity:.82}
 
   // Şakacı Hayır: her dokunuşta kendi alanında yer değiştirir, hiçbir seçim kaydetmez.
   var spots=[[50,50,0],[22,24,-8],[78,74,7],[24,76,6],[76,26,-6],[50,22,4],[50,78,-4]];
-  var lines=["Hoop, nereye? Tuş kaçtı. Şaka şaka, cevap senin.","Bu düğme utangaç çıktı. Ciddiysen aşağıda bir düğme var.","İnatçı düğme, yakalayamazsın. Ciddiysen “Ciddiyim, hayır” orada."];
   var order=[2,4,3,1,6,5],spot=0,hops=0,no=$("no");
   function place(k){
     var z=no.parentNode,zw=z.clientWidth,zh=z.clientHeight,bw=no.offsetWidth,bh=no.offsetHeight;
@@ -450,8 +451,7 @@ body.sad .gloom{opacity:.82}
   function resetNo(){spot=0;place(0)}
   no.addEventListener("click",function(){
     spot=order[hops%order.length];place(spot);
-    $("noNote").textContent=lines[Math.min(hops,lines.length-1)];
-    hops++;$("realNo").hidden=false;
+    hops++;if(hops>=3)$("realNo").hidden=false;
   });
   window.addEventListener("resize",function(){if(!$("ask").hidden)place(spot)});
 
@@ -542,7 +542,7 @@ body.sad .gloom{opacity:.82}
     (sig?'<image x="340" y="574" width="190" height="96" preserveAspectRatio="xMidYMid meet" href="'+sig+'"/>':'')+
     '<path d="M90 680 H 250 M350 680 H 510" stroke="#7c1f3c" stroke-opacity=".45" stroke-width="1.2"/>'+
     '<text x="165" y="708" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#6e4650">MELİH T.</text>'+
-    '<text x="435" y="708" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#6e4650">BERRAK</text>'+
+    '<text x="435" y="708" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#6e4650">BERRAK A.</text>'+
     '<text x="300" y="748" text-anchor="middle" font-family="'+SERIF+'" font-style="italic" font-size="16" fill="#9a6b75">İptal ve iade yoktur ♡</text>'+
     '</svg>';
   }
@@ -623,6 +623,10 @@ body.sad .gloom{opacity:.82}
     $("sigState").textContent="Evet dedin! Şimdi imza zamanı.";
     setTimeout(function(){show("contract");cheering=false},1500);
     setTimeout(function(){box.remove();yay.remove()},2400);
+  });
+
+  $("undo").addEventListener("click",function(){
+    document.body.classList.remove("sad");var d=document.querySelector(".drops");if(d)d.remove();rainedSad=false;show("ask");
   });
 
   // Ret: kısa ve sade yağmur, sonra yavaşça diner
