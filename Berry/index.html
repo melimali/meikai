@@ -213,9 +213,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 1 / 5</p>
     <h2 id="t-q1" tabindex="-1">Nasılsın Berrak?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Süper, ilk soruyu geçtik. Ödülün ben 😌">İyiyim</button>
-      <button data-pick="Tamamdır, moral ekibi yola çıktı. Ekip tek kişi ama işinde çok iyi.">İdare eder</button>
-      <button data-pick="Not aldım. Gelince telafi var, itiraz kabul edilmez.">Kötüyüm</button>
+      <button data-pick="Oh be! İlk soruyu yırttık. Ödül de benim, alırsın artık 😌">İyiyim</button>
+      <button data-pick="İdare eder ne ya? Moralini yerim, bekle geliyorum.">İdare eder</button>
+      <button data-pick="Kim üzdü seni? Söyle, mahalleyi ayağa kaldırayım. Gelince telafi var, itiraz yok.">Kötüyüm</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="q2">Devam</button></div>
@@ -225,9 +225,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 2 / 5</p>
     <h2 id="t-q2" tabindex="-1">Peki otobüs yolculuğun nasıl geçiyor şu anda?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Onaylandı, otobüse 1 puan. Şoför bey duysun.">Güzel</button>
-      <button data-pick="Neyse ki yolculuğa küçük bir eğlence geldi. Evet, o eğlence benim.">Sıkıcı</button>
-      <button data-pick="Kaptana baskı yapamıyorum maalesef, ama az kaldı, söz.">Bitse de gitsek</button>
+      <button data-pick="Helal olsun otobüse, 1 puanı kaptı. Şoför abi duysun.">Güzel</button>
+      <button data-pick="Merak etme, eğlence geldi. Evet canım, o eğlence benim.">Sıkıcı</button>
+      <button data-pick="Kaptana “gaza bas” desem bana kızar. Az kaldı, sabret güzelim.">Bitse de gitsek</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="daisy">Hadi gel bir oyun oynayalım 🌼</button></div>
@@ -286,9 +286,9 @@ body.sad .gloom{opacity:.82}
     <p class="kicker">Soru 5 / 5</p>
     <h2 id="t-q5" tabindex="-1">Son bir mini soru: Sence neden 22.12?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Güzel geldi, o da doğru. Ama asıl sebep başka 😏">Takvimde gözüme güzel geldi</button>
-      <button data-pick="Yakalandım. Evet, biraz yükledim.">Sayılara gizli anlam yükledin</button>
-      <button data-pick="Tam isabet. Beni benden iyi tanıyorsun.">Çünkü ikimiz.</button>
+      <button data-pick="Güzel geldi tabii, ama asıl sebep başka 😏">Takvimde gözüme güzel geldi</button>
+      <button data-pick="Yakaladın beni. Evet, biraz yükledim.">Sayılara gizli anlam yükledin</button>
+      <button data-pick="Bak bak, beni benden iyi tanıyorsun.">Çünkü ikimiz.</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="why2">Açıklayayım</button></div>
@@ -421,8 +421,8 @@ body.sad .gloom{opacity:.82}
 
   // 1–5 kaydırıcılar
   var meterText={
-    trip:function(n){return n<=2?"Tamam, bu otobüsü tavsiye listesinden siliyoruz. Kusura bakmasın.":n>=4?"Kaptan bey terfiyi hak etti bence.":"Ortalama. Kaptan şimdilik koltuğunu koruyor."},
-    ready:function(n){return ["Sorun yok, ben ikimizin yerine hazırım zaten.","Az kaldı, senin için hazırlık modunu açıyorum.","Yarı yarıya heyecan, kabul. Gelince tamamlarız.","Hıı, bunu duymak güzelmiş 🙈","Tamam, ben de 5’im. Hatta 6."][n-1]}
+    trip:function(n){return n<=2?"Bu otobüsle işimiz bitti. Kusura bakmasın, kara listede.":n>=4?"Kaptan abiye terfi geliyor o zaman.":"Eh işte. Kaptan şimdilik koltuğunu koruyor."},
+    ready:function(n){return ["Hazır değil misin? Olsun, ben ikimizin yerine hazırım.","Az kaldı, hazırlan bakalım. Kaçış yok.","Yarım yamalak heyecan, kabul. Gelince tamamlarız.","Hıı, hoşuma gitti bu 🙈","Yanarım ben buna. Ben de 5’im, hatta 6."][n-1]}
   };
   document.querySelectorAll("[data-meter]").forEach(function(m){
     var hs=m.querySelector(".hearts"),inp=m.querySelector("input"),sc=m.querySelector(".score span"),
@@ -440,7 +440,7 @@ body.sad .gloom{opacity:.82}
 
   // Şakacı Hayır: her dokunuşta kendi alanında yer değiştirir, hiçbir seçim kaydetmez.
   var spots=[[50,50,0],[22,24,-8],[78,74,7],[24,76,6],[76,26,-6],[50,22,4],[50,78,-4]];
-  var lines=["Ups, tuş kaçtı. Şaka şaka, cevap tabii ki senin.","Bu düğme biraz utangaç. Ciddi cevap için aşağıda bir düğme var.","Hâlâ kaçıyor, inatçı çıktı. Ciddiysen “Ciddiyim, hayır” orada."];
+  var lines=["Hoop, nereye? Tuş kaçtı. Şaka şaka, cevap senin.","Bu düğme utangaç çıktı. Ciddiysen aşağıda bir düğme var.","İnatçı düğme, yakalayamazsın. Ciddiysen “Ciddiyim, hayır” orada."];
   var order=[2,4,3,1,6,5],spot=0,hops=0,no=$("no");
   function place(k){
     var z=no.parentNode,zw=z.clientWidth,zh=z.clientHeight,bw=no.offsetWidth,bh=no.offsetHeight;
@@ -584,13 +584,13 @@ body.sad .gloom{opacity:.82}
       pets[dOrder[plucked]].classList.add("off");plucked++;
       m.textContent=plucked%2?"Seviyor 😊":"Sevmiyor 😢";
       if(plucked===pets.length){
-        m.textContent="Sevmiyor 😢 …ama dur, bir yaprak daha var!";
+        m.textContent="Sevmiyor 😢 …dur dur, bir yaprak daha var!";
         setTimeout(function(){dBtn.classList.add("haspink");$("daisyLabel").textContent="Pembe yaprağı kopar"},450);
       }
     }else if(dBtn.classList.contains("haspink")){
       dDone=true;dBtn.classList.remove("haspink");dBtn.classList.add("pinkoff");
       m.textContent="Her şeyden çok seviyor ❤";m.classList.add("big");
-      $("daisyHelp").textContent="Bu papatya yalan söylemez.";
+      $("daisyHelp").textContent="Bu papatya yalan söylemez, kanıt bu.";
       $("daisyNext").hidden=false;dBtn.setAttribute("aria-disabled","true");
       if(!calm.matches)sparkHearts(dBtn);
     }
@@ -618,7 +618,7 @@ body.sad .gloom{opacity:.82}
       c.style.cssText="--x:"+cx+"px;--y:"+cy+"px;--w:"+(6+k%4*3)+"px;--h:"+(10+k%3*4)+"px;--c:"+cols[k%7]+";--dx:"+Math.round(Math.cos(a)*sp)+"px;--up:"+Math.round(Math.sin(a)*sp-120)+"px;--fall:"+Math.round(innerHeight*.6+k%5*20)+"px;--r:"+(k%2?1:-1)*(180+k*13%360)+"deg;--t:"+(1.4+(k%5)*.12)+"s;--d:"+((k%6)*.02)+"s";
       box.appendChild(c);
     }
-    var yay=document.createElement("div");yay.className="yay";yay.setAttribute("aria-hidden","true");yay.textContent="Evet dedi! 🎉";
+    var yay=document.createElement("div");yay.className="yay";yay.setAttribute("aria-hidden","true");yay.textContent="Evet dediii! 🎉";
     document.body.appendChild(box);document.body.appendChild(yay);
     $("sigState").textContent="Evet dedin! Şimdi imza zamanı.";
     setTimeout(function(){show("contract");cheering=false},1500);
