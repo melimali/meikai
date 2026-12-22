@@ -29,6 +29,45 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .float svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:#fff;opacity:.55;rotate:var(--r);animation:drift var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes drift{to{translate:0 -18px;rotate:calc(var(--r) * -1)}}
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;opacity:.55;animation:roam var(--t) ease-in-out infinite alternate}
+.blobs i:nth-child(1){left:-40vmax;top:-35vmax;background:radial-gradient(circle,#ffc2d4 0,#ffc2d400 62%);--t:14s}
+.blobs i:nth-child(2){right:-45vmax;top:10vh;background:radial-gradient(circle,#ffd6c4 0,#ffd6c400 62%);--t:18s;animation-delay:-6s}
+.blobs i:nth-child(3){left:-20vmax;bottom:-55vmax;background:radial-gradient(circle,#e9b7ff99 0,#e9b7ff00 62%);--t:22s;animation-delay:-11s}
+@keyframes roam{50%{transform:translate(12vmax,8vmax)}to{transform:translate(-6vmax,16vmax)}}
+.rise{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.rise svg{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:up var(--t) linear var(--d) infinite}
+@keyframes up{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:var(--o)}50%{transform:translate(var(--sw),-55vh) rotate(12deg)}90%{opacity:var(--o)}100%{transform:translate(0,-115vh) rotate(-10deg);opacity:0}}
+.rise b{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:#fff;opacity:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle var(--t) ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+/* Papatya */
+.daisy{display:block;margin:6px auto 0;padding:0;width:min(62vw,220px);min-height:0;border:0;background:none;box-shadow:none;border-radius:24px}
+.daisy:active{transform:scale(.97)}
+.daisy svg{display:block;width:100%;height:auto}
+.daisy .sway{transform-origin:100px 130px;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.daisy .pet{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s}
+.daisy .pet.off{opacity:0;transform:translateY(-60px) rotate(70deg);animation:pluck .7s cubic-bezier(.3,.6,.5,1) both}
+@keyframes pluck{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px) rotate(70deg)}}
+.daisy .pink{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.daisy.haspink .pink{opacity:1;animation:bloom .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bloom{from{opacity:0;scale:.2}}
+.daisy.pinkoff .pink{opacity:0;animation:pluck2 .8s ease-out both}
+@keyframes pluck2{from{opacity:1}to{opacity:0;translate:0 -50px}}
+.daisy .bh{opacity:0}
+.daisy.pinkoff .bh{opacity:1;animation:bloomh .7s cubic-bezier(.3,1.6,.5,1) .2s both}
+@keyframes bloomh{from{opacity:0;transform:translate(100px,100px) scale(0)}}
+.dmsg{min-height:1.6em;margin:8px 0 0;font:600 1.35rem/1.3 var(--serif);color:var(--cherry-2)}
+.dmsg.pop{animation:dpop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dpop{from{opacity:0;scale:.6}}
+.dmsg.big{font-size:clamp(1.5rem,7vw,2rem);color:var(--cherry)}
+/* Evet kutlaması */
+.confetti{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:var(--c);border-radius:2px;opacity:0;animation:burst var(--t) cubic-bezier(.15,.7,.4,1) var(--d) both}
+.confetti i.h{background:none;width:auto;height:auto;color:var(--c);font-size:var(--w)}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}45%{opacity:1;transform:translate(var(--dx),var(--up)) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.25),var(--fall)) rotate(calc(var(--r) * 2)) scale(1)}}
+.yay{position:fixed;left:50%;top:44%;z-index:5;translate:-50% -50%;pointer-events:none;font:600 clamp(1.7rem,9vw,2.4rem)/1.1 var(--serif);color:#fff;background:linear-gradient(135deg,#b8325c,#7c1f3c);padding:16px 26px;border-radius:999px;box-shadow:0 14px 40px -8px #5d1430aa,0 0 0 4px #ffffffaa;white-space:nowrap;animation:yay 1.5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes yay{0%{opacity:0;scale:.3;rotate:-8deg}25%{opacity:1;scale:1.1;rotate:3deg}40%{scale:1;rotate:0deg}80%{opacity:1}100%{opacity:0;scale:1.05}}
 .card{
   position:relative;z-index:1;width:min(100%,520px);text-align:center;
   padding:clamp(24px,7vw,42px) clamp(16px,6vw,38px);border-radius:30px;
@@ -133,6 +172,19 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
 .rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
 .rain svg{position:absolute;top:-48px;left:var(--x);width:var(--s);height:var(--s);color:var(--c);opacity:0;animation:fall var(--t) cubic-bezier(.35,.15,.6,1) var(--d) both}
 @keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.95}80%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),calc(100vh + 80px)) rotate(var(--r))}}
+/* Ret: yağmur ve ağlayan kedi */
+.gloom{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(#a7a3bd,#7b6f93 60%,#5b4d6e);transition:opacity 1.2s ease}
+body.sad .gloom{opacity:.82}
+.drops{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;transition:opacity 1.2s ease}
+.drops i{position:absolute;top:-30px;left:var(--x);width:2px;height:var(--h);border-radius:2px;background:linear-gradient(#fff0,#ffffffd0);opacity:.8;animation:drip var(--t) linear var(--d) infinite}
+@keyframes drip{to{transform:translate(-14px,calc(100vh + 60px))}}
+.cat{width:150px;height:132px;margin:0 auto 10px;display:block}
+.cat .tear{animation:tear 1.4s ease-in infinite}
+.cat .tear.r{animation-delay:.7s}
+@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.cat .head{transform-origin:80px 120px;animation:sob 1.6s ease-in-out infinite}
+@keyframes sob{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) translateY(1px)}75%{transform:rotate(2deg) translateY(1px)}}
+@media (prefers-reduced-motion:reduce){.cat .tear{opacity:1;transform:translateY(10px)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -143,7 +195,10 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
   <symbol id="ho" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-7-4.3-9-8.6C1.6 8.2 3.5 5 6.7 5c2 0 3.6 1.1 5.3 3.1C13.7 6.1 15.3 5 17.3 5c3.2 0 5.1 3.2 3.7 6.4C19 15.7 12 20 12 20z"/></symbol>
 </svg>
 <div class="halo" aria-hidden="true"></div>
+<div class="gloom" aria-hidden="true"></div>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="float" id="float" aria-hidden="true"></div>
+<div class="rise" id="rise" aria-hidden="true"></div>
 
 <main class="card" id="card">
   <section class="view on" id="hello" aria-labelledby="t-hello">
@@ -158,9 +213,9 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     <p class="kicker">Soru 1 / 5</p>
     <h2 id="t-q1" tabindex="-1">Nasılsın Berrak?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Güzel, ilk soruyu başarıyla geçtik.">İyiyim</button>
-      <button data-pick="Tamam, moral ekibimiz yolda.">İdare eder</button>
-      <button data-pick="Not alıyorum, varınca telafi edeceğiz.">Kötüyüm</button>
+      <button data-pick="Süper, ilk soruyu geçtik. Ödülün ben 😌">İyiyim</button>
+      <button data-pick="Tamamdır, moral ekibi yola çıktı. Ekip tek kişi ama işinde çok iyi.">İdare eder</button>
+      <button data-pick="Not aldım. Gelince telafi var, itiraz kabul edilmez.">Kötüyüm</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="q2">Devam</button></div>
@@ -170,12 +225,33 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     <p class="kicker">Soru 2 / 5</p>
     <h2 id="t-q2" tabindex="-1">Peki otobüs yolculuğun nasıl geçiyor şu anda?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Onaylandı, otobüse 1 puan.">Güzel</button>
-      <button data-pick="Neyse ki yolculuğa küçük bir eğlence geldi.">Sıkıcı</button>
-      <button data-pick="Otobüs kaptanına baskı yapamıyoruz ama az kaldı.">Bitse de gitsek</button>
+      <button data-pick="Onaylandı, otobüse 1 puan. Şoför bey duysun.">Güzel</button>
+      <button data-pick="Neyse ki yolculuğa küçük bir eğlence geldi. Evet, o eğlence benim.">Sıkıcı</button>
+      <button data-pick="Kaptana baskı yapamıyorum maalesef, ama az kaldı, söz.">Bitse de gitsek</button>
     </div>
     <p class="reply" aria-live="polite"></p>
-    <div class="row next" hidden><button class="main" data-next="q3">Devam</button></div>
+    <div class="row next" hidden><button class="main" data-next="daisy">Hadi gel bir oyun oynayalım 🌼</button></div>
+  </section>
+
+  <section class="view" id="daisy" hidden aria-labelledby="t-daisy">
+    <p class="kicker">Mini oyun</p>
+    <h2 id="t-daisy" tabindex="-1">Seviyor, sevmiyor…</h2>
+    <p class="lead" id="daisyHelp">Papatyaya dokun, bir yaprak kopar.</p>
+    <button class="daisy" id="daisyBtn" type="button" aria-describedby="daisyMsg">
+      <span class="sr" id="daisyLabel">Bir yaprak kopar</span>
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <path d="M100 130 C 96 170 104 200 100 246" fill="none" stroke="#6aa86b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 200 C 80 186 64 190 56 204 C 72 214 88 210 100 200z" fill="#7fbf7f"/>
+        <path d="M101 176 C 120 162 138 166 146 180 C 130 190 114 186 101 176z" fill="#8fcb8b"/>
+        <g class="sway"><g class="petals" fill="#ffffff" stroke="#f0c9d4" stroke-width="2"><g transform="rotate(0 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(45 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(90 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(135 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(180 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(225 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(270 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g><g transform="rotate(315 100 100)"><ellipse class="pet" cx="100" cy="52" rx="14" ry="34"/></g></g>
+        <g transform="rotate(22 100 100)"><ellipse class="pink" cx="100" cy="52" rx="15" ry="35" fill="#f59ab8" stroke="#d4517a" stroke-width="2"/></g>
+        <circle cx="100" cy="100" r="22" fill="#ffc94d" stroke="#e6a92a" stroke-width="2"/>
+        <g fill="#e6a92a"><circle cx="93" cy="94" r="2.2"/><circle cx="104" cy="92" r="2.2"/><circle cx="108" cy="103" r="2.2"/><circle cx="97" cy="107" r="2.2"/><circle cx="100" cy="100" r="2.2"/></g>
+        <path class="bh" transform="translate(70 66) scale(2.5)" fill="#d4517a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.8 1.2 5.4 3.1 1.6-1.9 3.2-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></g>
+      </svg>
+    </button>
+    <p class="dmsg" id="daisyMsg" aria-live="polite"></p>
+    <div class="row next" hidden id="daisyNext"><button class="main" data-next="q3">Devam</button></div>
   </section>
 
   <section class="view" id="q3" hidden aria-labelledby="t-q3">
@@ -188,7 +264,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
       <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     </div>
     <p class="reply" aria-live="polite"></p>
-    <p class="fine">Not alıyorum… (tamamen şaka, cevaplar cihazından çıkmıyor).</p>
+    <p class="fine">Not alıyorum… (şaka şaka, cevapların telefonundan hiçbir yere çıkmıyor).</p>
     <div class="row"><button class="main" data-next="q4">Devam</button></div>
   </section>
 
@@ -202,7 +278,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
       <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     </div>
     <p class="reply" aria-live="polite"></p>
-    <p class="fine">Yaklaşık iki saat kaldı. Ben sabırsızlanıyorum bile.</p>
+    <p class="fine">Yaklaşık iki saat kaldı. Ben şimdiden sabırsızlanıyorum.</p>
     <div class="row"><button class="main" data-next="q5">Devam</button></div>
   </section>
 
@@ -210,9 +286,9 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     <p class="kicker">Soru 5 / 5</p>
     <h2 id="t-q5" tabindex="-1">Son bir mini soru: Sence neden 22.12?</h2>
     <div class="stack" role="group" aria-label="Cevaplar">
-      <button data-pick="Güzel geldiği doğru, ama asıl sebep başka.">Takvimde gözüme güzel geldi</button>
-      <button data-pick="Yakalandım, biraz yükledim.">Sayılara gizli anlam yükledin</button>
-      <button data-pick="Tam isabet.">Çünkü ikimiz.</button>
+      <button data-pick="Güzel geldi, o da doğru. Ama asıl sebep başka 😏">Takvimde gözüme güzel geldi</button>
+      <button data-pick="Yakalandım. Evet, biraz yükledim.">Sayılara gizli anlam yükledin</button>
+      <button data-pick="Tam isabet. Beni benden iyi tanıyorsun.">Çünkü ikimiz.</button>
     </div>
     <p class="reply" aria-live="polite"></p>
     <div class="row next" hidden><button class="main" data-next="why2">Açıklayayım</button></div>
@@ -234,7 +310,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     <p class="paren">(Benimle çıkar mısın?)</p>
     <h2 id="t-ask" tabindex="-1">Resmî olarak sevgilim olur musun, Berrak?</h2>
     <div class="yesno">
-      <button class="main" data-next="contract">Evet ♡</button>
+      <button class="main" id="yes" type="button">Evet ♡</button>
       <div class="zone"><button id="no" type="button" aria-describedby="noNote">Hayır</button></div>
     </div>
     <p class="note" id="noNote" aria-live="polite"></p>
@@ -242,16 +318,36 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
   </section>
 
   <section class="view" id="decline" hidden aria-labelledby="t-decline">
-    <div class="seal" aria-hidden="true"><svg><use href="#ho"/></svg></div>
+    <svg class="cat" viewBox="0 0 160 140" role="img" aria-label="Ağlayan küçük bir kedi">
+      <ellipse cx="80" cy="128" rx="46" ry="6" fill="#7c1f3c" opacity=".12"/>
+      <g class="head">
+        <path d="M34 62 L40 16 L66 40 Z" fill="#f4e6ea" stroke="#5a3a44" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M126 62 L120 16 L94 40 Z" fill="#f4e6ea" stroke="#5a3a44" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M42 50 L45 27 L58 40 Z M118 50 L115 27 L102 40 Z" fill="#f3a9bd"/>
+        <ellipse cx="80" cy="76" rx="52" ry="44" fill="#f4e6ea" stroke="#5a3a44" stroke-width="3"/>
+        <path d="M68 40 Q80 34 92 40" fill="none" stroke="#d9c3ca" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 66 Q58 72 68 68" fill="none" stroke="#5a3a44" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M92 68 Q102 72 110 66" fill="none" stroke="#5a3a44" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M48 58 L64 62 M112 58 L96 62" stroke="#5a3a44" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="50" cy="86" rx="9" ry="5" fill="#f3a9bd" opacity=".7"/><ellipse cx="110" cy="86" rx="9" ry="5" fill="#f3a9bd" opacity=".7"/>
+        <path d="M76 80 L84 80 L80 85 Z" fill="#d4517a"/>
+        <path d="M70 98 Q75 92 80 96 Q85 92 90 98" fill="none" stroke="#5a3a44" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M30 82 L50 84 M30 92 L50 90 M130 82 L110 84 M130 92 L110 90" stroke="#5a3a44" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+        <path d="M58 70 Q56 86 58 104" fill="none" stroke="#9fd0ef" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M102 70 Q104 86 102 104" fill="none" stroke="#9fd0ef" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path class="tear" d="M58 74 q-5 8 0 11 q5 -3 0 -11z" fill="#7cc0ec"/>
+        <path class="tear r" d="M102 74 q-5 8 0 11 q5 -3 0 -11z" fill="#7cc0ec"/>
+      </g>
+    </svg>
     <h2 id="t-decline" tabindex="-1">Tamam, Berrak.</h2>
-    <p class="lead">Cevabına saygı duyuyorum. Bu küçük sayfaya uğradığın için teşekkür ederim.</p>
+    <p class="lead">Cevabına gerçekten saygı duyuyorum. Kedi biraz ağladı ama o da anlayışlı. Uğradığın için teşekkür ederim.</p>
   </section>
 
   <section class="view" id="contract" hidden aria-labelledby="t-contract">
-    <p class="kicker">Hatıra nüshası · 22.12</p>
-    <h2 id="t-contract" tabindex="-1">Son bir imza</h2>
+    <p class="kicker">Son adım 💗</p>
+    <h2 id="t-contract" tabindex="-1">Bir imzan lazım</h2>
     <div class="paper">
-      <p class="terms">Birbirimize iyi davranmaya, kötü günlerde yan yana durmaya ve güzel anlara yenilerini eklemeye.</p>
+      <p class="terms">Ben Berrak, Melih’le sevgili olmayı kabul ediyorum. Kötü günde yan yana, iyi günde daha da yan yana. Ara sıra tatlı ısmarlanması da şart.</p>
       <div class="sigs">
         <div class="sig m"><small>MELİH</small><span class="mwrap"><img class="msig" id="msig" alt="Melih’in imzası: Melih T."><span class="mname">Melih T.</span></span></div>
         <div class="sig"><small>BERRAK</small>
@@ -259,7 +355,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
         </div>
       </div>
     </div>
-    <p class="privacy">İmzan yalnız bu cihazda kalır, hiçbir yere gönderilmez.</p>
+    <p class="privacy">İmzan sadece bu telefonda kalıyor, kimseye gitmiyor. Bana bile.</p>
     <div class="row">
       <button class="soft" id="clear" type="button">Temizle</button>
       <button class="soft" id="useName" type="button">Adımı kullan</button>
@@ -271,8 +367,8 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
   <section class="view" id="done" hidden aria-labelledby="t-done">
     <h2 id="t-done" class="sr" tabindex="-1">Sevgililik kontratı. Melih ve Berrak resmî olarak sevgili ilan edilmiştir. 22.12</h2>
     <div class="cert" id="cert"></div>
-    <button class="main save" id="save" type="button">Hatıra olarak kaydet ♡</button>
-    <p class="tip" id="saveTip">Belge yalnız bu cihazda oluşturulur; hiçbir yere yüklenmez.</p>
+    <button class="main save" id="save" type="button">Telefonuma kaydet 💗</button>
+    <p class="tip" id="saveTip">Sadece senin telefonuna kaydolur, başka hiçbir yere gitmez.</p>
   </section>
 </main>
 <noscript><p style="position:relative;z-index:2;text-align:center;color:#fff">Bu küçük sürpriz için JavaScript açık olmalı.</p></noscript>
@@ -288,8 +384,11 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     var s=document.createElementNS(NS,"svg"),u=document.createElementNS(NS,"use");
     s.setAttribute("viewBox","0 0 24 24");u.setAttribute("href",filled?"#h":"#ho");s.appendChild(u);return s;
   }
+  var ri=$("rise"),rc=["#ffffff","#ffd1dd","#ffb3c8","#fff0f4"];
+  for(var q=0;q<14;q++){var hs2=heart(q%3!==1);hs2.style.cssText="--x:"+((q*37+4)%94)+"%;--s:"+(12+(q%5)*5)+"px;--c:"+rc[q%4]+";--o:"+(.55+(q%3)*.15)+";--t:"+(9+(q%6)*1.4)+"s;--d:-"+((q*1.7)%14).toFixed(1)+"s;--sw:"+((q%2?1:-1)*(10+q%4*8))+"px";ri.appendChild(hs2)}
+  for(var z=0;z<10;z++){var st=document.createElement("b");st.style.cssText="--x:"+((z*53+11)%92)+"%;--y:"+((z*31+7)%90)+"%;--s:"+(8+(z%3)*5)+"px;--t:"+(2.4+(z%4)*.6)+"s;--d:-"+(z*.5)+"s";ri.appendChild(st)}
   var fl=$("float");
-  for(var i=0;i<11;i++){
+  for(var i=0;i<7;i++){
     var s=heart(i%4===0);
     s.style.cssText="--x:"+((i*41+6)%92)+"%;--y:"+((i*57+9)%88)+"%;--s:"+(14+(i%4)*7)+"px;--r:"+((i%5)*8-16)+"deg;--t:"+(4+i%4)+"s;--d:-"+(i%3)+"s";
     fl.appendChild(s);
@@ -305,6 +404,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     if(id==="ask")resetNo();
     if(id==="contract")fit();
     if(id==="done"){buildCert();celebrate();}
+    if(id==="decline")rainSad();
   }
 
   document.addEventListener("click",function(e){
@@ -321,8 +421,8 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
 
   // 1–5 kaydırıcılar
   var meterText={
-    trip:function(n){return n<=2?"Bu yolculuğu tekrar tavsiye listesine almıyoruz.":n>=4?"Kaptan bey terfi alabilir.":"Orta karar. Kaptan şimdilik görevine devam."},
-    ready:function(n){return ["Sorun değil, ben ikimize yetecek kadar hazırım.","Az kaldı, hazırlık modu açılıyor.","Orta seviye heyecan, kabul.","Bunu duymak çok güzel.","Tamam, şu an kalbim de 5 / 5."][n-1]}
+    trip:function(n){return n<=2?"Tamam, bu otobüsü tavsiye listesinden siliyoruz. Kusura bakmasın.":n>=4?"Kaptan bey terfiyi hak etti bence.":"Ortalama. Kaptan şimdilik koltuğunu koruyor."},
+    ready:function(n){return ["Sorun yok, ben ikimizin yerine hazırım zaten.","Az kaldı, senin için hazırlık modunu açıyorum.","Yarı yarıya heyecan, kabul. Gelince tamamlarız.","Hıı, bunu duymak güzelmiş 🙈","Tamam, ben de 5’im. Hatta 6."][n-1]}
   };
   document.querySelectorAll("[data-meter]").forEach(function(m){
     var hs=m.querySelector(".hearts"),inp=m.querySelector("input"),sc=m.querySelector(".score span"),
@@ -340,7 +440,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
 
   // Şakacı Hayır: her dokunuşta kendi alanında yer değiştirir, hiçbir seçim kaydetmez.
   var spots=[[50,50,0],[22,24,-8],[78,74,7],[24,76,6],[76,26,-6],[50,22,4],[50,78,-4]];
-  var lines=["Tuş bir an kaçtı. Şaka bir yana, cevabın tabii ki senin.","Bu düğme biraz utangaç. Gerçek cevap için alttaki seçenek hep orada.","Hâlâ kaçıyor. Ciddi cevabın için “Ciddiyim, hayır” yeter."];
+  var lines=["Ups, tuş kaçtı. Şaka şaka, cevap tabii ki senin.","Bu düğme biraz utangaç. Ciddi cevap için aşağıda bir düğme var.","Hâlâ kaçıyor, inatçı çıktı. Ciddiysen “Ciddiyim, hayır” orada."];
   var order=[2,4,3,1,6,5],spot=0,hops=0,no=$("no");
   function place(k){
     var z=no.parentNode,zw=z.clientWidth,zh=z.clientHeight,bw=no.offsetWidth,bh=no.offsetHeight;
@@ -443,7 +543,7 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
     '<path d="M90 680 H 250 M350 680 H 510" stroke="#7c1f3c" stroke-opacity=".45" stroke-width="1.2"/>'+
     '<text x="165" y="708" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#6e4650">MELİH T.</text>'+
     '<text x="435" y="708" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#6e4650">BERRAK</text>'+
-    '<text x="300" y="748" text-anchor="middle" font-family="'+SERIF+'" font-style="italic" font-size="16" fill="#9a6b75">Hatıra nüshası · yalnız kalpten bağlayıcıdır</text>'+
+    '<text x="300" y="748" text-anchor="middle" font-family="'+SERIF+'" font-style="italic" font-size="16" fill="#9a6b75">İptal ve iade yoktur ♡</text>'+
     '</svg>';
   }
   var sigURL="";
@@ -460,19 +560,82 @@ canvas{display:block;width:100%;height:clamp(110px,30vw,150px);touch-action:none
           if(!blob){tip.textContent="Kaydedilemedi. Ekran görüntüsü alabilirsin.";return}
           var file;try{file=new File([blob],"Melih-Berrak-22.12.png",{type:"image/png"})}catch(_){}
           if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-            navigator.share({files:[file],title:"Sevgililik kontratı"}).then(function(){tip.textContent="Hatıran hazır ♡"}).catch(function(){});
+            navigator.share({files:[file],title:"Sevgililik kontratı"}).then(function(){tip.textContent="Kaydettin, artık kanıtım var 😌"}).catch(function(){});
             return;
           }
           var u=URL.createObjectURL(blob),a=document.createElement("a");
           a.href=u;a.download="Melih-Berrak-22.12.png";document.body.appendChild(a);a.click();a.remove();
           setTimeout(function(){URL.revokeObjectURL(u)},4000);
-          tip.textContent="İndirildi ♡ Görmüyorsan ekran görüntüsü de olur.";
+          tip.textContent="İndi ♡ Bulamazsan ekran görüntüsü de olur.";
         },"image/png");
       }catch(_){tip.textContent="Bu tarayıcı kaydetmeye izin vermedi. Ekran görüntüsü alabilirsin."}
     };
     img.onerror=function(){tip.textContent="Kaydedilemedi. Ekran görüntüsü alabilirsin."};
     img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(certSVG(sigURL));
   });
+
+  // Seviyor / sevmiyor: 8 beyaz yaprak "sevmiyor"da biter, sonra tek pembe yaprak çıkar
+  var dBtn=$("daisyBtn"),pets=[].slice.call(dBtn.querySelectorAll(".pet")),plucked=0,dDone=false;
+  var dOrder=[0,4,2,6,1,5,3,7];
+  dBtn.addEventListener("click",function(){
+    if(dDone)return;
+    var m=$("daisyMsg");
+    if(plucked<pets.length){
+      pets[dOrder[plucked]].classList.add("off");plucked++;
+      m.textContent=plucked%2?"Seviyor 😊":"Sevmiyor 😢";
+      if(plucked===pets.length){
+        m.textContent="Sevmiyor 😢 …ama dur, bir yaprak daha var!";
+        setTimeout(function(){dBtn.classList.add("haspink");$("daisyLabel").textContent="Pembe yaprağı kopar"},450);
+      }
+    }else if(dBtn.classList.contains("haspink")){
+      dDone=true;dBtn.classList.remove("haspink");dBtn.classList.add("pinkoff");
+      m.textContent="Her şeyden çok seviyor ❤";m.classList.add("big");
+      $("daisyHelp").textContent="Bu papatya yalan söylemez.";
+      $("daisyNext").hidden=false;dBtn.setAttribute("aria-disabled","true");
+      if(!calm.matches)sparkHearts(dBtn);
+    }
+    m.classList.remove("pop");void m.offsetWidth;m.classList.add("pop");
+  });
+  function sparkHearts(el){
+    var r=el.getBoundingClientRect(),box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+    for(var k=0;k<18;k++){var c=document.createElement("i"),a=k/18*Math.PI*2;c.className="h";c.textContent="♥";
+      c.style.cssText="--x:"+(r.left+r.width/2)+"px;--y:"+(r.top+r.height*.4)+"px;--w:"+(14+k%3*6)+"px;--c:"+["#d4517a","#f39bb6","#9a2b4e"][k%3]+";--dx:"+Math.round(Math.cos(a)*90)+"px;--up:"+Math.round(Math.sin(a)*90-40)+"px;--fall:"+Math.round(Math.sin(a)*60+80)+"px;--r:"+(k%2?30:-30)+"deg;--t:1.3s;--d:0s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(function(){box.remove()},1500);
+  }
+
+  // Evet: konfeti + kısa kutlama, sonra imza
+  var cheering=false;
+  $("yes").addEventListener("click",function(){
+    if(cheering)return;
+    if(calm.matches){show("contract");return}
+    cheering=true;
+    var r=this.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var box=document.createElement("div"),cols=["#9a2b4e","#d4517a","#f39bb6","#ffd166","#ffffff","#c08a6e","#b388ff"];
+    box.className="confetti";box.setAttribute("aria-hidden","true");
+    for(var k=0;k<70;k++){
+      var c=document.createElement("i"),a=(k/70)*Math.PI*2+(k%3)*.2,sp=90+(k*37%140);
+      if(k%7===0){c.className="h";c.textContent="♥"}
+      c.style.cssText="--x:"+cx+"px;--y:"+cy+"px;--w:"+(6+k%4*3)+"px;--h:"+(10+k%3*4)+"px;--c:"+cols[k%7]+";--dx:"+Math.round(Math.cos(a)*sp)+"px;--up:"+Math.round(Math.sin(a)*sp-120)+"px;--fall:"+Math.round(innerHeight*.6+k%5*20)+"px;--r:"+(k%2?1:-1)*(180+k*13%360)+"deg;--t:"+(1.4+(k%5)*.12)+"s;--d:"+((k%6)*.02)+"s";
+      box.appendChild(c);
+    }
+    var yay=document.createElement("div");yay.className="yay";yay.setAttribute("aria-hidden","true");yay.textContent="Evet dedi! 🎉";
+    document.body.appendChild(box);document.body.appendChild(yay);
+    $("sigState").textContent="Evet dedin! Şimdi imza zamanı.";
+    setTimeout(function(){show("contract");cheering=false},1500);
+    setTimeout(function(){box.remove();yay.remove()},2400);
+  });
+
+  // Ret: kısa ve sade yağmur, sonra yavaşça diner
+  var rainedSad=false;
+  function rainSad(){
+    document.body.classList.add("sad");
+    if(rainedSad||calm.matches)return;rainedSad=true;
+    var box=document.createElement("div");box.className="drops";box.setAttribute("aria-hidden","true");
+    for(var k=0;k<46;k++){var d=document.createElement("i");
+      d.style.cssText="--x:"+((k*23+3)%104-2)+"%;--h:"+(14+(k%4)*6)+"px;--t:"+(.75+(k%5)*.09)+"s;--d:-"+((k%7)*.13)+"s";box.appendChild(d)}
+    document.body.appendChild(box);
+    setTimeout(function(){box.style.opacity="0"},4200);setTimeout(function(){box.remove()},5600);
+  }
 
   // Finalde kısa kalp yağmuru
   var rained=false;
