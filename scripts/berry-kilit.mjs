@@ -104,12 +104,12 @@ body.go .room{opacity:0;transform:scale(1.6)}
 <div class="room" aria-hidden="true"><div class="spin" id="spin"></div></div>
 <div class="fog" aria-hidden="true"></div>
 <div class="flash" aria-hidden="true"></div>
-<div class="hero" aria-hidden="true"><div class="big">BERRY</div><div class="tag">sadece Berrak için</div></div>
+<div class="hero" aria-hidden="true"><div class="big">BERRY</div><div class="tag">sadece berrak için</div></div>
 <form id="g" autocomplete="off">
-  <p>Şifreyi biliyorsun güzelim 💗</p>
+  <p>şifreyi biliyorsun güzelim</p>
   <label for="k" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Şifre</label>
   <input id="k" type="password" placeholder="şifre" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
-  <button id="o" type="submit">GİR</button>
+  <button id="o" type="submit">gir</button>
   <div id="e" role="status" aria-live="polite"></div>
 </form>
 <script>
@@ -152,7 +152,7 @@ body.go .room{opacity:0;transform:scale(1.6)}
     ev.preventDefault();if(!k.value)return;
     o.disabled=true;e.textContent="açılıyor…";var pw=k.value;
     dec(pw).then(function(h){k.blur();document.body.classList.add("go");setTimeout(function(){show(h,pw)},framed?0:750)})
-    .catch(function(){o.disabled=false;e.textContent="Olmadı, bir daha dene 🙈";g.classList.remove("no");void g.offsetWidth;g.classList.add("no");k.select()});
+    .catch(function(){o.disabled=false;e.textContent="olmadı bir daha dene 🙈";g.classList.remove("no");void g.offsetWidth;g.classList.add("no");k.select()});
   });
 })();
 </script>
