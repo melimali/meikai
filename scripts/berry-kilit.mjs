@@ -55,7 +55,7 @@ html,body{margin:0;height:100%;background:var(--n);color:#fff4f6;font:16px/1.5 v
 .row.rv{animation-direction:reverse}
 .row span{padding:0 .25em}
 .row.o{color:transparent;-webkit-text-stroke:2px var(--r)}
-.row.f{color:var(--r);text-shadow:0 0 30px #DE4D86}
+.row.f{color:var(--r)}
 .row.b{color:transparent;-webkit-text-stroke:2px var(--b)}
 .row.p{color:var(--p);opacity:.85}
 .pl.lw .row,.pl.rw .row{writing-mode:vertical-rl;flex-direction:column;width:auto;height:max-content;animation-name:my}
@@ -66,9 +66,12 @@ html,body{margin:0;height:100%;background:var(--n);color:#fff4f6;font:16px/1.5 v
 @keyframes fl{0%{opacity:0}8%{opacity:.75}100%{opacity:0}}
 /* ortadaki büyük 3B yazı */
 .hero{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;perspective:800px;transition:transform 1s cubic-bezier(.2,1,.3,1)}
+.big::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-fill-color:#64113F;color:#64113F;background:none;
+  text-shadow:0 1px 0 #DE4D86,0 2px 0 #c43a72,0 3px 0 #a3245f,0 4px 0 #8a1a55,0 6px 0 #64113F,0 18px 24px #000a,0 0 40px #DE4D8688}
+.big span{position:relative;display:inline-block;background:linear-gradient(180deg,#fff 0%,var(--p) 35%,var(--c) 60%,var(--r) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-top:.1em;margin-top:-.1em}
 .big{position:relative;font:900 clamp(4.4rem,25vw,12rem)/.9 var(--sans);letter-spacing:-.04em;transform-style:preserve-3d;
-  color:var(--p);background:linear-gradient(180deg,#fff 0%,var(--p) 35%,var(--c) 60%,var(--r) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 0 #DE4D86) drop-shadow(0 2px 0 #c43a72) drop-shadow(0 3px 0 #a3245f) drop-shadow(0 4px 0 #8a1a55) drop-shadow(0 6px 0 #64113F) drop-shadow(0 18px 24px #000a) drop-shadow(0 0 40px #DE4D8688);
+  color:var(--p);
+
   opacity:0;animation:zin 2.2s .4s cubic-bezier(.2,1.2,.3,1) forwards,wob 6s 2.6s ease-in-out infinite}
 @keyframes zin{0%{opacity:0;transform:translateZ(-1400px) rotateY(-120deg) rotateX(30deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes wob{0%,100%{transform:rotateY(-10deg) rotateX(6deg)}50%{transform:rotateY(10deg) rotateX(-4deg)}}
@@ -78,7 +81,7 @@ body.ask .hero{transform:translateY(-16vh) scale(.62)}
 /* şifre */
 #g{position:fixed;left:50%;bottom:max(9vh,calc(env(safe-area-inset-bottom) + 24px));width:min(calc(100% - 36px),340px);translate:-50% 0;text-align:center;
   padding:22px 18px 18px;border-radius:28px;background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2e;
-  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 30px 70px -20px #000,0 0 60px -20px #DE4D86;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 30px 70px -20px #000,0 0 60px -20px #DE4D86;
   opacity:0;transform:translateY(40px) scale(.9);pointer-events:none;transition:opacity .8s,transform .9s cubic-bezier(.2,1.3,.4,1)}
 body.ask #g{opacity:1;transform:none;pointer-events:auto}
 #g p{margin:0 0 14px;color:var(--p);font:italic 1.1rem/1.35 var(--serif)}
@@ -104,7 +107,7 @@ body.go .room{opacity:0;transform:scale(1.6)}
 <div class="room" aria-hidden="true"><div class="spin" id="spin"></div></div>
 <div class="fog" aria-hidden="true"></div>
 <div class="flash" aria-hidden="true"></div>
-<div class="hero" aria-hidden="true"><div class="big">BERRY</div><div class="tag">sadece berrak için</div></div>
+<div class="hero" aria-hidden="true"><div class="big" data-t="BERRY"><span>BERRY</span></div><div class="tag">sadece berrak için</div></div>
 <form id="g" autocomplete="off">
   <p>şifreyi biliyorsun güzelim</p>
   <label for="k" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Şifre</label>
